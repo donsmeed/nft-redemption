@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Washashore LLC Claude AI NFT - Redeem Your Credits</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .header {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        
+        .hero {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        
+        .hero h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .hero p {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .cta-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .redeem-section {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            margin-top: 40px;
+        }
+        
+        .token-input {
+            width: 200px;
+            padding: 15px;
+            font-size: 1.2em;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin: 20px 10px;
+            text-align: center;
+        }
+        
+        .status-box {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .loading {
+            color: #667eea;
+            font-style: italic;
+        }
+        
+        .coupon-code {
+            font-size: 2em;
+            font-weight: bold;
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 Washashore LLC Claude AI NFT Credits</h1>
+    </div>
+    
+    <div class="container">
+        <div class="hero">
+            <h2>Own AI Credits as NFTs</h2>
+            <p>Each NFT grants you one Claude AI API call + one company coupon. Tradeable, redeemable, and yours forever.</p>
+            <button class="cta-button" id="connectButton" onclick="connectWallet()">Connect Wallet</button>
+            <div id="walletStatus" style="margin-top: 20px;"></div>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <h3>🎨 Unique QR Codes</h3>
+                <p>Each NFT features a unique QR code that links directly to its redemption page.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>🔒 Blockchain Verified</h3>
+                <p>Ownership and redemption status are tracked on the Ethereum blockchain.</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3>💎 Dual Benefits</h3>
+                <p>Redeem for Claude AI credits AND company coupons - two benefits in one NFT!</p>
+            </div>
+        </div>
+        
+        <div class="redeem-section" id="redeemSection" style="display: none;">
+            <h2 style="text-align: center; margin-bottom: 30px;">Redeem Your NFT</h2>
+            
+            <div style="text-align: center;">
+                <input type="number" class="token-input" id="tokenId" placeholder="Token ID (1-100)" min="1" max="100">
+                <br>
+                <button class="cta-button" onclick="checkNFT()" style="margin: 20px;">Check NFT Status</button>
+            </div>
+            
+            <div id="nftStatus"></div>
+            
+            <div id="redeemButtons" style="text-align: center; display: none;">
+                <button class="cta-button" onclick="redeemClaude()" style="margin: 10px;" id="claudeButton">
+                    Redeem Claude AI Credit
+                </button>
+                <button class="cta-button" onclick="redeemCoupon()" style="margin: 10px;" id="couponButton">
+                    Redeem Company Coupon
+                </button>
+            </div>
+            
+            <div id="result"></div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js"></script>
+    <script>
+        const CONTRACT_ADDRESS = "0xd4a43380936e2f6E1086A60E3aC033aBf2E3C53e";
+        const CONTRACT_ABI = [
+            "function ownerOf(uint256 tokenId) view returns (address)",
+            "function isClaudeRedeemed(uint256 tokenId) view returns (bool)",
+            "function isCouponRedeemed(uint256 tokenId) view returns (bool)",
+            "function getRedemptionStatus(uint256 tokenId) view returns (bool, bool)",
+            "function markClaudeAsRedeemed(uint256 tokenId)",
+            "function markCouponAsRedeemed(uint256 tokenId, string couponCode)",
+            "function tokenURI(uint256 tokenId) view returns (string)"
+        ];
+        
+        let provider;
+        let signer;
+        let contract;
+        let userAddress;
+        
+        async function connectWallet() {
+            const button = document.getElementById('connectButton');
+            const status = document.getElementById('walletStatus');
+            
+            if (typeof window.ethereum === 'undefined') {
+                status.innerHTML = '<div class="error">Please install MetaMask!</div>';
+                return;
+            }
+            
+            try {
+                button.disabled = true;
+                button.textContent = 'Connecting...';
+                
+                await window.ethereum.request({ method: 'eth_requestAccounts' });
+                provider = new ethers.providers.Web3Provider(window.ethereum);
+                signer = provider.getSigner();
+                userAddress = await signer.getAddress();
+                contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
+                
+                // Check if on Sepolia
+                const network = await provider.getNetwork();
+                if (network.chainId !== 11155111) {
+                    status.innerHTML = '<div class="error">Please switch to Sepolia network!</div>';
+                    button.disabled = false;
+                    button.textContent = 'Connect Wallet';
+                    return;
+                }
+                
+                status.innerHTML = `<div class="success">✅ Connected: ${userAddress.substring(0, 6)}...${userAddress.substring(38)}</div>`;
+                button.style.display = 'none';
+                document.getElementById('redeemSection').style.display = 'block';
+                
+            } catch (error) {
+                console.error(error);
+                status.innerHTML = '<div class="error">Failed to connect wallet</div>';
+                button.disabled = false;
+                button.textContent = 'Connect Wallet';
+            }
+        }
+        
+        async function checkNFT() {
+            const tokenId = document.getElementById('tokenId').value;
+            const statusDiv = document.getElementById('nftStatus');
+            const buttonsDiv = document.getElementById('redeemButtons');
+            const resultDiv = document.getElementById('result');
+            
+            resultDiv.innerHTML = '';
+            
+            if (!tokenId || tokenId < 1 || tokenId > 100) {
+                statusDiv.innerHTML = '<div class="error">Please enter a valid Token ID (1-100)</div>';
+                return;
+            }
+            
+            try {
+                statusDiv.innerHTML = '<div class="loading">Checking NFT...</div>';
+                
+                // Check ownership
+                const owner = await contract.ownerOf(tokenId);
+                const isOwner = owner.toLowerCase() === userAddress.toLowerCase();
+                
+                if (!isOwner) {
+                    statusDiv.innerHTML = '<div class="error">❌ You do not own this NFT</div>';
+                    buttonsDiv.style.display = 'none';
+                    return;
+                }
+                
+                // Check redemption status
+                const [claudeRedeemed, couponRedeemed] = await contract.getRedemptionStatus(tokenId);
+                
+                let statusHTML = '<div class="status-box">';
+                statusHTML += `<h3>✅ You own NFT #${tokenId}</h3>`;
+                statusHTML += '<hr style="margin: 15px 0;">';
+                statusHTML += `<p><strong>Claude AI Credit:</strong> ${claudeRedeemed ? '✅ Redeemed' : '🎁 Available'}</p>`;
+                statusHTML += `<p><strong>Company Coupon:</strong> ${couponRedeemed ? '✅ Redeemed' : '🎁 Available'}</p>`;
+                statusHTML += '</div>';
+                
+                statusDiv.innerHTML = statusHTML;
+                
+                // Show/hide redemption buttons
+                document.getElementById('claudeButton').disabled = claudeRedeemed;
+                document.getElementById('couponButton').disabled = couponRedeemed;
+                buttonsDiv.style.display = 'block';
+                
+            } catch (error) {
+                console.error(error);
+                statusDiv.innerHTML = '<div class="error">Error checking NFT: ' + error.message + '</div>';
+                buttonsDiv.style.display = 'none';
+            }
+        }
+        
+        async function redeemClaude() {
+            const tokenId = document.getElementById('tokenId').value;
+            const resultDiv = document.getElementById('result');
+            
+            try {
+                resultDiv.innerHTML = '<div class="loading">Processing redemption...</div>';
+                
+                const tx = await contract.markClaudeAsRedeemed(tokenId);
+                resultDiv.innerHTML = '<div class="loading">Transaction sent! Waiting for confirmation...</div>';
+                
+                await tx.wait();
+                
+                // Generate access code
+                const accessCode = 'CLAUDE-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <h3>✅ Claude AI Credit Redeemed!</h3>
+                        <p style="margin: 20px 0;">Your Access Code:</p>
+                        <div class="coupon-code">${accessCode}</div>
+                        <p style="margin-top: 20px; font-size: 0.9em;">
+                            Save this code! Use it to access your Claude AI API credit.
+                        </p>
+                    </div>
+                `;
+                
+                // Refresh status
+                setTimeout(checkNFT, 2000);
+                
+            } catch (error) {
+                console.error(error);
+                resultDiv.innerHTML = '<div class="error">Error: ' + error.message + '</div>';
+            }
+        }
+        
+        async function redeemCoupon() {
+            const tokenId = document.getElementById('tokenId').value;
+            const resultDiv = document.getElementById('result');
+            
+            try {
+                resultDiv.innerHTML = '<div class="loading">Processing redemption...</div>';
+                
+                // Generate coupon code
+                const couponCode = 'COUP-' + Math.random().toString(36).substr(2, 12).toUpperCase();
+                
+                const tx = await contract.markCouponAsRedeemed(tokenId, couponCode);
+                resultDiv.innerHTML = '<div class="loading">Transaction sent! Waiting for confirmation...</div>';
+                
+                await tx.wait();
+                
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <h3>✅ Company Coupon Redeemed!</h3>
+                        <p style="margin: 20px 0;">Your Coupon Code:</p>
+                        <div class="coupon-code">${couponCode}</div>
+                        <p style="margin-top: 20px; font-size: 0.9em;">
+                            Save this code! Use it at checkout to redeem your discount.
+                        </p>
+                    </div>
+                `;
+                
+                // Refresh status
+                setTimeout(checkNFT, 2000);
+                
+            } catch (error) {
+                console.error(error);
+                resultDiv.innerHTML = '<div class="error">Error: ' + error.message + '</div>';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+node_modules/
+.env
+*.log
+dist/
+artifacts/
+cache/
+qr-codes/
+metadata/
+coupons/
+*.cjs
+test/
+coverage/
+.DS_Store
